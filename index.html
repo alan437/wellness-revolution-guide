@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>財富第五波 - 互動學習導覽</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.15);
+            --secondary: #06b6d4;
+            --accent: #6366f1;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        header {
+            backdrop-filter: blur(12px);
+            background: rgba(11, 15, 25, 0.8);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo svg {
+            stroke: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: inherit;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav button:hover, nav button.active {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--card-border);
+        }
+
+        nav button.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-gradient: linear-gradient(to right, #ffffff, #9ca3af);
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            line-height: 1.6;
+        }
+
+        /* Waves Timeline Grid */
+        .waves-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .wave-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wave-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .wave-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .wave-card.active-wave {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+        }
+
+        .wave-card.active-wave::before {
+            background: var(--primary);
+        }
+
+        .wave-number {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .wave-card.active-wave .wave-number {
+            color: var(--primary);
+        }
+
+        .wave-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .wave-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Author Grid */
+        .author-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .author-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .author-avatar {
+                margin: 0 auto;
+            }
+        }
+
+        .author-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+            position: relative;
+        }
+
+        .author-avatar svg {
+            width: 90px;
+            height: 90px;
+            fill: none;
+            stroke: var(--text-main);
+            stroke-width: 1.5;
+        }
+
+        .author-info h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .author-info .subtitle {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .author-info p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Sickness vs Wellness Section */
+        .vs-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .vs-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .vs-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .vs-card:hover {
+            border-color: var(--card-accent);
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        .vs-card.sickness {
+            --card-accent: #f43f5e;
+            background: linear-gradient(180deg, rgba(244, 63, 94, 0.03) 0%, rgba(17, 24, 39, 0.7) 100%);
+        }
+
+        .vs-card.wellness {
+            --card-accent: #10b981;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.03) 0%, rgba(17, 24, 39, 0.7) 100%);
+        }
+
+        .vs-badge {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+        }
+
+        .vs-card.sickness .vs-badge {
+            color: #f43f5e;
+            background: rgba(244, 63, 94, 0.1);
+            border-color: rgba(244, 63, 94, 0.2);
+        }
+
+        .vs-card.wellness .vs-badge {
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .vs-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .vs-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .vs-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .vs-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .vs-list li svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .sickness .vs-list li svg {
+            stroke: #f43f5e;
+        }
+
+        .wellness .vs-list li svg {
+            stroke: #10b981;
+        }
+
+        /* Drivers Grid */
+        .drivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .driver-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .driver-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .driver-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .driver-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+        }
+
+        .driver-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .driver-body {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .driver-expand-btn {
+            background: transparent;
+            border: none;
+            color: var(--secondary);
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-start;
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-family: inherit;
+        }
+
+        .driver-expanded-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            font-size: 0.9rem;
+            color: #d1d5db;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 0 1rem;
+        }
+
+        .driver-card.expanded .driver-expanded-content {
+            max-height: 200px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Business Opportunity View */
+        .opp-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .opp-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .opp-desc h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .opp-desc p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .opp-card-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .opp-item-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .opp-item-card:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .opp-item-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .opp-item-details h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .opp-item-details p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Interactive Quiz / Estimator Section */
+        .quiz-card {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+        }
+
+        .quiz-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .quiz-intro {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .quiz-question {
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .quiz-question.active-q {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .quiz-question-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            padding: 1.1rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+        }
+
+        .quiz-option.selected {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--primary);
+            color: var(--text-main);
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            padding-top: 1.5rem;
+        }
+
+        .quiz-progress {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .quiz-btn {
+            background: var(--primary);
+            border: none;
+            color: #0b0f19;
+            padding: 0.65rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .quiz-btn:hover {
+            box-shadow: 0 0 15px var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .quiz-btn:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .quiz-btn-prev {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+
+        .quiz-btn-prev:hover {
+            background: rgba(255,255,255,0.05);
+            box-shadow: none;
+        }
+
+        /* Quiz Result */
+        .quiz-result {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 2rem auto;
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        .score-val {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        .result-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .result-desc {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            text-align: left;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        /* Conclusion / Footer */
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion-box::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            bottom: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .conclusion-box h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .conclusion-box p {
+            color: #d1d5db;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .conclusion-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .conclusion-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .conclusion-list li svg {
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>THE 5TH WAVE</span>
+        </div>
+        <nav>
+            <button onclick="switchTab('overview')" id="btn-overview" class="active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                導覽首頁
+            </button>
+            <button onclick="switchTab('versus')" id="btn-versus">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                產業對決
+            </button>
+            <button onclick="switchTab('drivers')" id="btn-drivers">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                關鍵驅力
+            </button>
+            <button onclick="switchTab('opportunities')" id="btn-opportunities">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                商機模式
+            </button>
+            <button onclick="switchTab('estimator')" id="btn-estimator">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                黃金評估器
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Tab 1: Overview -->
+        <section id="tab-overview" class="tab-content active">
+            <div class="hero">
+                <h1>財富第五波</h1>
+                <p>經濟學家 保羅·皮爾澤 (Paul Zane Pilzer) 的兆億美元趨勢預言。繼農業、工業、服務業、資訊時代後，即將全面爆發的預防健康革命。</p>
+            </div>
+
+            <div class="waves-grid">
+                <div class="wave-card" onclick="highlightWave(1)">
+                    <div class="wave-number">第一波</div>
+                    <div class="wave-title">農業時代</div>
+                    <div class="wave-desc">土地是核心財富，耕作與糧食供應推動社會發展。</div>
+                </div>
+                <div class="wave-card" onclick="highlightWave(2)">
+                    <div class="wave-number">第二波</div>
+                    <div class="wave-title">工業時代</div>
+                    <div class="wave-desc">機械與工廠取代人力，大量製造與商品流通成為焦點。</div>
+                </div>
+                <div class="wave-card" onclick="highlightWave(3)">
+                    <div class="wave-number">第三波</div>
+                    <div class="wave-title">服務業時代</div>
+                    <div class="wave-desc">金融、保險與服務體驗興起，從有形商品邁向無形價值。</div>
+                </div>
+                <div class="wave-card" onclick="highlightWave(4)">
+                    <div class="wave-number">第四波</div>
+                    <div class="wave-title">資訊科技</div>
+                    <div class="wave-desc">電腦與網際網路全面顛覆工作與生活形態，軟體即黃金。</div>
+                </div>
+                <div class="wave-card active-wave" onclick="highlightWave(5)">
+                    <div class="wave-number">第五波</div>
+                    <div class="wave-title">預防健康</div>
+                    <div class="wave-desc">主動追求生理與心理健康、延緩老化，兆億美元的新革命。</div>
+                </div>
+            </div>
+
+            <div class="author-section">
+                <div class="author-avatar">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <div class="author-info">
+                    <h2>保羅·皮爾澤 (Paul Zane Pilzer)</h2>
+                    <div class="subtitle">美國著名經濟學家 / 總統經濟顧問</div>
+                    <p>
+                        保羅·皮爾澤曾任美國兩屆總統的經濟顧問，並在紐約大學任教。他是一位精確的趨勢大師，在本書中他大膽預測，預防健康產業 (Wellness Industry) 在未來的產值將達到數兆美元，並在此波浪潮中產生數以百萬計的新富豪。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Sickness vs Wellness -->
+        <section id="tab-versus" class="tab-content">
+            <div class="hero" style="padding: 2rem 1rem 1rem 1rem;">
+                <h2>疾病產業 vs. 健康產業</h2>
+                <p>皮爾澤指出，許多人混淆了「醫療」與「健康」。實際上，我們熟悉的健保與醫藥體系絕大多數都屬於「疾病產業」。</p>
+            </div>
+
+            <div class="vs-container">
+                <div class="vs-card sickness" onclick="toggleVsFocus('sickness')">
+                    <div class="vs-badge">被動防守</div>
+                    <h3>疾病產業 (Sickness Industry)</h3>
+                    <p>這是一個以「生病的人」為基礎而獲利的產業。人們往往在生病、受傷或老化發生後，才被迫尋求治療。</p>
+                    <ul class="vs-list">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            <span><strong>主要對象：</strong>已生病的人，屬於被動與防守性醫療</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            <span><strong>代表板塊：</strong>醫院、西藥研發、外科手術、醫療保險</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            <span><strong>商業邏輯：</strong>客戶生病得越嚴重，此產業產生的營收與利潤就越高</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="vs-card wellness" onclick="toggleVsFocus('wellness')">
+                    <div class="vs-badge">主動出擊</div>
+                    <h3>健康產業 (Wellness Industry)</h3>
+                    <p>這是一個以「讓健康的人保持健康」為出發點的產業。它注重日常預防、提升人體免疫力與抗老化。</p>
+                    <ul class="vs-list">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span><strong>主要對象：</strong>健康與亞健康族群，旨在預防疾病與延緩衰老</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span><strong>代表板塊：</strong>有機與功能性食品、營養補充品、健身房、抗老醫學</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span><strong>商業邏輯：</strong>提供保健知識與高營養產品，讓客戶持續保持良好機能</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Drivers -->
+        <section id="tab-drivers" class="tab-content">
+            <div class="hero" style="padding: 2rem 1rem 1rem 1rem;">
+                <h2>健康產業的關鍵驅力</h2>
+                <p>為什麼健康產業會在此刻爆發？這並非偶然，而是由三個強大的社會趨勢推動。</p>
+            </div>
+
+            <div class="drivers-grid">
+                <div class="driver-card" id="driver-1">
+                    <div class="driver-header">
+                        <div class="driver-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="driver-title">嬰兒潮世代的老化</div>
+                    </div>
+                    <div class="driver-body">
+                        這群出生於二戰後的龐大世代，掌握了社會上絕大多數的財富。他們對老化的恐懼遠大於前人，並樂意花錢維持青春活力。
+                    </div>
+                    <button class="driver-expand-btn" onclick="toggleDriver(1)">
+                        <span>閱讀詳細背景</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="driver-expanded-content">
+                        這批龐大的人口（現已逐漸步入中老年）不希望像上一代那樣被動等待衰老，然後住進養老院。他們希望在 60 歲、70 歲甚至更老時，依舊擁有 30 歲的精力，並以此來享受累積一生的財富。這是歷史上首個擁有強烈「反老化需求」且具有「超強消費力」的客群。
+                    </div>
+                </div>
+
+                <div class="driver-card" id="driver-2">
+                    <div class="driver-header">
+                        <div class="driver-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <div class="driver-title">精製與劣質食品危害</div>
+                    </div>
+                    <div class="driver-body">
+                        現代食品工業為了成本與美味，大量產出高熱量、超加工的精製食品。這種飲食導致肥胖與多種慢性病（如糖尿病）盛行，迫使大眾覺醒。
+                    </div>
+                    <button class="driver-expand-btn" onclick="toggleDriver(2)">
+                        <span>閱讀詳細背景</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="driver-expanded-content">
+                        食品加工廠在食品中添加了大量的精製糖、氫化油以及人工添加物，這在無形中摧毀了人體的自然代謝機能。大量高卡路里卻「零營養價值」的飲食直接引爆了文明病。人們漸漸明白：「不能再這樣吃下去」，從而主動尋求有機食品與營養補充劑。
+                    </div>
+                </div>
+
+                <div class="driver-card" id="driver-3">
+                    <div class="driver-header">
+                        <div class="driver-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </div>
+                        <div class="driver-title">消費者主動保健意識</div>
+                    </div>
+                    <div class="driver-body">
+                        網際網路與資訊民主化，徹底打破了傳統醫療專家的資訊壟斷。人們開始尋求各種保健常識，以掌握自己身體的主控權。
+                    </div>
+                    <button class="driver-expand-btn" onclick="toggleDriver(3)">
+                        <span>閱讀詳細背景</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="driver-expanded-content">
+                        以往的病人只能聽從醫師開出的處方藥來掩蓋症狀。現代消費者則開始透過網路了解基因體學、維生素功能、低碳水飲食等。大眾了解到，要真正遠離病痛，需要依靠每天的生活作息、營養補充和自我保健，而非等到生病後才去吃藥。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Opportunities -->
+        <section id="tab-opportunities" class="tab-content">
+            <div class="hero" style="padding: 2rem 1rem 1rem 1rem;">
+                <h2>如何掌握第五波商機？</h2>
+                <p>保羅·皮爾澤分析，預防健康領域蘊藏著不同維度的商業機會，最關鍵的戰場在於「通路的革命」。</p>
+            </div>
+
+            <div class="opp-container">
+                <div class="opp-desc">
+                    <h3>製造與服務的機會</h3>
+                    <p>
+                        預防健康的基礎是高品質的產品與技術。包含量身定做的個人化維生素配方、針對性抗老療程、穿戴式健康監測裝置，以及提供一對一指導的私人教練或營養諮詢師。
+                    </p>
+                    <p>
+                        然而，作者指出，健康產業最大的挑戰不是<strong>「如何製造出好的健康產品」</strong>，而是<strong>「如何讓消費者知道他們需要這個產品」</strong>。
+                    </p>
+                    <p>
+                        因此，「健康教育」與「人際推薦」成為了最有效力的商業通路。
+                    </p>
+                </div>
+                <div class="opp-card-panel">
+                    <div class="opp-item-card">
+                        <div class="opp-item-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div class="opp-item-details">
+                            <h4>個人化保健品與技術</h4>
+                            <p>根據每個人的 DNA、生活型態或健康檢查數據，調配客製化的膳食營養成分或日常保健方案。</p>
+                        </div>
+                    </div>
+
+                    <div class="opp-item-card">
+                        <div class="opp-item-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        </div>
+                        <div class="opp-item-details">
+                            <h4>知識型分配 (Intellectual Distribution)</h4>
+                            <p>這是最關鍵的通路。消費者需要被教育。誰能有效傳遞保健概念，誰就能獲得這波財富重新分配的紅利。</p>
+                        </div>
+                    </div>
+
+                    <div class="opp-item-card">
+                        <div class="opp-item-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="opp-item-details">
+                            <h4>直銷與社交電商</h4>
+                            <p>皮爾澤認為，直銷/網路行銷是非常適合健康產業的通路形式。它高度仰賴人際間的信任推薦與健康常識的實踐分享。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 5: Estimator -->
+        <section id="tab-estimator" class="tab-content">
+            <div class="hero" style="padding: 2rem 1rem 1rem 1rem;">
+                <h2>黃金商機自我評估器</h2>
+                <p>測測看你的事業、點子或個人專長，多符合「預防健康」的第五波財富趨勢？</p>
+            </div>
+
+            <div class="quiz-card">
+                <div id="quiz-intro-section">
+                    <div class="quiz-title">分析你的「財富第五波指數」</div>
+                    <div class="quiz-intro">本問卷共 4 題，透過你的商業模式、核心客群與溝通方式，算出你與預防健康革命的契合度，並提供量身打造的建議。</div>
+                    <div style="text-align: center;">
+                        <button class="quiz-btn" onclick="startQuiz()">開始評估</button>
+                    </div>
+                </div>
+
+                <div id="quiz-questions-section" style="display: none;">
+                    <!-- Q1 -->
+                    <div class="quiz-question active-q" id="q-1">
+                        <div class="quiz-question-title">1. 你的事業或點子，是在解決什麼問題？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption(1, 3)">
+                                <span>主動預防疾病，提升人體機能與活力</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(1, 2)">
+                                <span>緩解生病或老化的症狀，提供被動防守</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(1, 1)">
+                                <span>與健康和醫療完全無關的範疇</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="quiz-question" id="q-2">
+                        <div class="quiz-question-title">2. 你的核心目標客戶群主要是哪些人？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption(2, 3)">
+                                <span>中老年、嬰兒潮世代或願意花錢買健康的亞健康族群</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(2, 2)">
+                                <span>生病並需要特定藥物、醫院治療的人</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(2, 1)">
+                                <span>不分族群的一般大眾，對健康無特別需求</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="quiz-question" id="q-3">
+                        <div class="quiz-question-title">3. 你的銷售或推廣模式，如何說服你的客戶？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption(3, 3)">
+                                <span>知識型通路（教育消費者，分享健康概念，人際信任推薦）</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(3, 2)">
+                                <span>傳統通路上架（開藥房、實體店面、或一般廣告投放）</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(3, 1)">
+                                <span>客戶生病痛到不行時，醫生直接開處方被動購買</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="quiz-question" id="q-4">
+                        <div class="quiz-question-title">4. 你的產品/服務未來是否具有「高成長彈性」？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption(4, 3)">
+                                <span>是，結合了客製化、社群分享或訂閱制</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(4, 2)">
+                                <span>一般，依賴單次服務或單次買斷銷售</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(4, 1)">
+                                <span>否，屬於單純體力勞動或低毛利代工</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <span class="quiz-progress" id="quiz-progress-text">問題 1 / 4</span>
+                        <div>
+                            <button class="quiz-btn quiz-btn-prev" id="btn-prev" onclick="prevQuestion()" disabled>上一步</button>
+                            <button class="quiz-btn" id="btn-next" onclick="nextQuestion()" disabled>下一步</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-result" id="quiz-result-section">
+                    <div class="score-circle">
+                        <div class="score-val" id="result-score">0</div>
+                        <div class="score-label">五波指數</div>
+                    </div>
+                    <div class="result-title" id="result-title-text">評估中...</div>
+                    <div class="result-desc" id="result-desc-text">您的評估報告產出中。</div>
+                    <button class="quiz-btn" onclick="restartQuiz()">重新評估</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Banner (Shared) -->
+        <div class="conclusion-box">
+            <h3>預防勝於治療的「健康時代」</h3>
+            <p>
+                《財富第五波》並非只是宣揚維他命或健身的書，它揭露了人類經濟核心價值的轉移。未來的勝者不是「賣藥給病人的藥商」，而是「幫助大家保持青春活力的發明家、教育家與通路商」。
+            </p>
+            <ul class="conclusion-list">
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>投資健康：</strong>從被動的「生病看醫生」轉向「每日自主養生與保養」</span>
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span><strong>通路為王：</strong>致力於「知識型通路」傳播，成為健康知識的推廣人與代理商</span>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 《財富第五波》互動導覽 | 依據 Paul Zane Pilzer 原著摘要設計</p>
+    </footer>
+
+    <script>
+        // Tab system
+        function switchTab(tabName) {
+            const tabs = ['overview', 'versus', 'drivers', 'opportunities', 'estimator'];
+            tabs.forEach(tab => {
+                document.getElementById(`tab-${tab}`).classList.remove('active');
+                document.getElementById(`btn-${tab}`).classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            document.getElementById(`btn-${tabName}`).classList.add('active');
+            
+            // If switched away from estimator, restart quiz state
+            if (tabName !== 'estimator') {
+                restartQuiz();
+            }
+        }
+
+        // Overview waves interactive highlight
+        function highlightWave(waveNum) {
+            const waveCards = document.querySelectorAll('.wave-card');
+            waveCards.forEach((card, index) => {
+                if (index + 1 === waveNum) {
+                    card.classList.add('active-wave');
+                } else {
+                    card.classList.remove('active-wave');
+                }
+            });
+        }
+
+        // Versus section toggle focus
+        function toggleVsFocus(type) {
+            const cards = document.querySelectorAll('.vs-card');
+            cards.forEach(card => {
+                if (card.classList.contains(type)) {
+                    card.style.transform = "scale(1.04)";
+                    card.style.borderColor = "var(--card-accent)";
+                } else {
+                    card.style.transform = "scale(0.96)";
+                    card.style.borderColor = "var(--card-border)";
+                }
+            });
+        }
+
+        // Drivers expand/collapse
+        function toggleDriver(num) {
+            const card = document.getElementById(`driver-${num}`);
+            const btn = card.querySelector('.driver-expand-btn');
+            const isExpanded = card.classList.toggle('expanded');
+            
+            if (isExpanded) {
+                btn.querySelector('span').textContent = "收合內容";
+                btn.querySelector('svg').style.transform = "rotate(180deg)";
+            } else {
+                btn.querySelector('span').textContent = "閱讀詳細背景";
+                btn.querySelector('svg').style.transform = "rotate(0deg)";
+            }
+        }
+
+        // Quiz State
+        let currentQuestion = 1;
+        let scores = {1: 0, 2: 0, 3: 0, 4: 0};
+
+        function startQuiz() {
+            document.getElementById('quiz-intro-section').style.display = 'none';
+            document.getElementById('quiz-questions-section').style.display = 'block';
+            updateQuizUI();
+        }
+
+        function selectOption(qNum, score) {
+            scores[qNum] = score;
+            
+            // Mark selected visual class
+            const questionElement = document.getElementById(`q-${qNum}`);
+            const options = questionElement.querySelectorAll('.quiz-option');
+            options.forEach((opt, idx) => {
+                if (idx === (3 - score)) {
+                    opt.classList.add('selected');
+                    opt.querySelector('svg').setAttribute('fill', 'var(--primary)');
+                } else {
+                    opt.classList.remove('selected');
+                    opt.querySelector('svg').removeAttribute('fill');
+                }
+            });
+
+            document.getElementById('btn-next').disabled = false;
+        }
+
+        function updateQuizUI() {
+            // Show current question, hide others
+            for (let i = 1; i <= 4; i++) {
+                const q = document.getElementById(`q-${i}`);
+                if (i === currentQuestion) {
+                    q.classList.add('active-q');
+                } else {
+                    q.classList.remove('active-q');
+                }
+            }
+
+            // Update Progress Text
+            document.getElementById('quiz-progress-text').textContent = `問題 ${currentQuestion} / 4`;
+
+            // Enable/disable buttons
+            document.getElementById('btn-prev').disabled = currentQuestion === 1;
+            
+            // Check if option is already selected for the next question to enable/disable button
+            if (scores[currentQuestion] > 0) {
+                document.getElementById('btn-next').disabled = false;
+            } else {
+                document.getElementById('btn-next').disabled = true;
+            }
+
+            // Change button text on last question
+            if (currentQuestion === 4) {
+                document.getElementById('btn-next').textContent = '查看分析結果';
+            } else {
+                document.getElementById('btn-next').textContent = '下一步';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < 4) {
+                currentQuestion++;
+                updateQuizUI();
+            } else {
+                calculateAndShowResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuizUI();
+            }
+        }
+
+        function calculateAndShowResult() {
+            document.getElementById('quiz-questions-section').style.display = 'none';
+            document.getElementById('quiz-result-section').style.display = 'block';
+
+            const totalScore = scores[1] + scores[2] + scores[3] + scores[4];
+            // Max score is 12, percentage calculation
+            const indexScore = Math.round((totalScore / 12) * 100);
+
+            document.getElementById('result-score').textContent = indexScore;
+
+            let title = '';
+            let desc = '';
+
+            if (indexScore >= 80) {
+                title = '🏆 第五波黃金弄潮兒 (極高契合度)';
+                desc = '恭喜！您的事業點子或核心思維與《財富第五波》的趨勢高度契合！您非常注重「主動預防」、「知識傳播」及「高消費力族群」的痛點。建議加強「社交裂變」與「健康教育通路」的深度，將這種認知優勢轉化為具體的長久訂閱制或社群價值，您將在健康浪潮中扮演黃金推動者。';
+            } else if (indexScore >= 50) {
+                title = '⚡ 潛在的轉型先鋒 (中等契合度)';
+                desc = '您的商業思維正處於轉化期。您可能已經注意到了健康和預防老化的龐大商機，但在執行模式或客群界定上，仍然帶有傳統「疾病醫療」或「被動式銷售」的色彩。建議優化產品的溝通方式，將重心從「治療痛苦」轉變為「提升長期精力與防禦」，並加強社群信任行銷，主動釋放第五波的財富潛力。';
+            } else {
+                title = '🛡 傳統產業的堅守者 (較低契合度)';
+                desc = '您的事業或思維目前尚未進入「財富第五波」的射程範圍。您可能主要專注於無關健康的領域，或是依然遵循傳統「有病看病、按次付費」的純疾病模式。如果希望切入健康革命，不用徹底改行，可以嘗試將現有業務「健康化」。例如：在餐飲中融入機能飲食概念，或是為傳統服務增加「身心平衡、抗壓減勞」等健康附加價值。';
+            }
+
+            document.getElementById('result-title-text').textContent = title;
+            document.getElementById('result-desc-text').textContent = desc;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 1;
+            scores = {1: 0, 2: 0, 3: 0, 4: 0};
+            
+            // Reset visual selections
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('svg').removeAttribute('fill');
+            });
+
+            document.getElementById('quiz-result-section').style.display = 'none';
+            document.getElementById('quiz-questions-section').style.display = 'none';
+            document.getElementById('quiz-intro-section').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
